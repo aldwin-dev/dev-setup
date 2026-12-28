@@ -43,7 +43,7 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
   `brew install mutagen-io/mutagen/mutagen`. Added 2026-12-28; not yet installed on
   the reference machine
 - Tracked configs, linked into `~/.config`:
-  - Rex: `config/rex/init.lua` (Ctrl+F, then an arrow key, switches panes; Ctrl+F, then C, creates a session; Ctrl+F, then % or ", splits the pane; Ctrl+F, then Shift+Left or Shift+Up, splits to the left or above; Ctrl+F, then |, adds a full-height pane to the right of the column; Ctrl+F, then R, renames the pane; Ctrl+F, then $, renames the session; Ctrl+F, then S, opens a pop-up session picker; Ctrl+F, then [, enters copy mode; Ctrl+F, then Z, enters resize mode; Ctrl+F, then =, evens out the splits; Cmd+P opens Go to Anything; the default Shift+Cmd+arrow splits are off)
+  - Rex: `config/rex/init.lua` (Ctrl+F, then an arrow key, switches panes; Ctrl+F, then C, creates a session; Ctrl+F, then % or ", splits the pane; Ctrl+F, then Shift+Left or Shift+Up, splits to the left or above; Ctrl+F, then |, adds a full-height pane to the right of the column; Ctrl+F, then R, renames the pane; Ctrl+F, then $, renames the session; Ctrl+F, then S, opens a pop-up session picker; Ctrl+F, then [, enters copy mode; Ctrl+F, then Z, enters resize mode; Ctrl+F, then Return, zooms the pane or restores it; Ctrl+F, then =, evens out the splits; Cmd+P opens Go to Anything; the default Shift+Cmd+arrow splits are off)
   - Neovim: `config/nvim/` (Python support, Catppuccin Mocha, Telescope, Neo-tree;
     one file per plugin in `plugin/`)
   - Starship: `config/starship/starship.toml`, a two-line minimal prompt
@@ -65,14 +65,24 @@ Rex theme, font and appearance are app settings, stored in
 `setup.sh` first looks for settings that conflict with this repo's: Rex config, Rex
 theme and font, Neovim, Starship, Claude Code and `~/.zshrc`. For each one it asks
 whether to keep yours, use dev-setup's, or show the difference. Nothing changes until
-every question is answered. Replaced files are backed up beside the original, except
-Claude Code values, which are merged in place.
+every question is answered.
+
+Setup then saves all of these configs, with where each belongs, in
+`~/.local/share/dev-setup/backups`, before it changes any of them:
+
+- `scripts/configs.sh save` saves them by hand; `list` and `show ID` look at saves.
+- `scripts/configs.sh restore ID` puts everything back in place. Add names to restore
+  only some, for example `restore ID nvim zsh`. It saves the current configs first, so a
+  restore can be undone too.
+- If a config is a symlink, the link is saved, not the folder it points to.
+
+Other options:
 
 - `setup.sh --conflicts=repo` or `--conflicts=mine` answers all of them at once.
   Without a terminal to ask in, it keeps yours.
 - Keeping your `~/.zshrc` lines loads dev-setup's Zsh file first, so that yours win.
-- `scripts/sandbox.sh clean` and `scripts/sandbox.sh existing` try setup in a throwaway
-  home folder. Homebrew, rexdiff and downloads are faked there, so a real install on a
+- `scripts/sandbox.sh clean`, `existing` and `restore` try setup in a throwaway home
+  folder; `restore` also checks that a restore puts everything back. Homebrew, rexdiff and downloads are faked there, so a real install on a
   fresh Mac is still untested.
 
 ## Not in setup.sh yet

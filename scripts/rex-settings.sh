@@ -2,7 +2,10 @@
 # Save or restore the Rex app settings (theme, font, appearance).
 #   save          copy this Mac's Rex settings into the repo
 #   apply         write the repo's settings to this Mac, replacing its values.
-#                 Backs up the old ones first, if any
+#                 Saves the old ones first (see configs.sh)
+#   apply-unsaved apply, without saving first; for setup.sh, which already has
+#   export FILE   copy this Mac's settings to FILE; for configs.sh
+#   import FILE   make this Mac's settings match FILE; for configs.sh
 #   status        print "new", "same" or "different"
 #   diff          list the settings that differ
 set -euo pipefail
@@ -34,13 +37,6 @@ for key, value in sorted(repo.items()):
 }
 
 apply() {
-  if has_settings; then
-    local backup
-    backup="$HOME/.config/rex-app-settings.backup-$(date +%Y%m%d-%H%M%S).plist"
-    mkdir -p "$HOME/.config"
-    defaults export "$domain" "$backup"
-    echo "Backed up: $backup"
-  fi
   # One key at a time, so settings that aren't tracked are left alone.
   /usr/bin/python3 -I - "$file" "$domain" <<'PY'
 import plistlib, re, subprocess, sys
@@ -54,33 +50,61 @@ print(f"Applied {len(settings)} Rex settings. Quit and reopen Rex to see them.")
 PY
 }
 
-case "${1:-}" in
-  save)
-    tmp="$(mktemp)"
-    trap 'rm -f "$tmp"' EXIT
-    defaults export "$domain" "$tmp"
-    /usr/bin/python3 -I - "$tmp" "$file" <<'PY'
+# Copy this Mac's Rex preferences to the file $1, even if there are none.
+export_settings() {
+  defaults export "$domain" - | /usr/bin/python3 -I -c "$keep"'
+prefs = kept(plistlib.loads(sys.stdin.buffer.read()))
+with open(sys.argv[1], "wb") as f:
+    plistlib.dump(prefs, f)
+' "$1"
+}
+
+# Make this Mac's Rex preferences match the file $1, removing any that it lacks.
+import_settings() {
+  local extra key
+  extra="$(defaults export "$domain" - | /usr/bin/python3 -I -c "$keep"'
+with open(sys.argv[1], "rb") as f:
+    saved = plistlib.load(f)
+for key in kept(plistlib.loads(sys.stdin.buffer.read())):
+    if key not in saved:
+        print(key)
+' "$1")"
+  while IFS= read -r key; do
+    [[ -z "$key" ]] || defaults delete "$domain" "$key"
+  done <<< "$extra"
+  file="$1"
+  apply
+}
+
+# Python shared by the two functions above: leaves out session state and
+# machine-specific values, which are not preferences.
+keep='
 import plistlib, sys
-# Session state and machine-specific values, not preferences.
 SKIP = {"lastFocusedSession", "launchKeyboardLayoutID", "programActivitySeen",
         "activityGroupingResetToPriority"}
-with open(sys.argv[1], "rb") as f:
-    prefs = plistlib.load(f)
-kept = {k: v for k, v in prefs.items()
-        if k.startswith("Workspace.") and k.split(".", 1)[1] not in SKIP}
-if not kept:
-    sys.exit("No Rex settings found; nothing saved.")
-with open(sys.argv[2], "wb") as f:
-    plistlib.dump(kept, f)
-print("Saved: " + ", ".join(sorted(kept)))
-PY
+def kept(prefs):
+    return {k: v for k, v in prefs.items()
+            if k.startswith("Workspace.") and k.split(".", 1)[1] not in SKIP}
+'
+
+case "${1:-}" in
+  save)
+    has_settings || { echo "No Rex settings found; nothing saved." >&2; exit 1; }
+    export_settings "$file"
+    echo "Saved: $file"
     ;;
-  apply) apply ;;
+  apply)
+    "$(dirname "$0")/configs.sh" save "before applying Rex settings"
+    apply
+    ;;
+  apply-unsaved) apply ;;
+  export) export_settings "$2" ;;
+  import) import_settings "$2" ;;
   status)
     if ! has_settings; then echo new
     elif [[ -z "$(differences)" ]]; then echo same
     else echo different; fi
     ;;
   diff) differences ;;
-  *) echo "Usage: $0 save|apply|status|diff" >&2; exit 2 ;;
+  *) echo "Usage: $0 save|apply|apply-unsaved|status|diff|export FILE|import FILE" >&2; exit 2 ;;
 esac

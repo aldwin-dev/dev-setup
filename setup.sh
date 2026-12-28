@@ -5,7 +5,8 @@
 #   setup.sh --conflicts=repo   use dev-setup's version of all of them
 #   setup.sh --conflicts=mine   keep your version of all of them
 #
-# Without a terminal to ask in, it keeps yours.
+# Without a terminal to ask in, it keeps yours. It saves your configs before it
+# changes them; scripts/configs.sh restores them.
 set -euo pipefail
 
 conflicts=ask
@@ -54,7 +55,7 @@ choose_link() {
   choose "$title" diff -ru "$dest" "$src"
 }
 
-# Symlink $2 to $1, moving anything already there to a dated backup.
+# Symlink $2 to $1, replacing anything already there. configs.sh has saved it.
 link() {
   local src="$1" dest="$2"
   if [[ -L "$dest" && "$(readlink "$dest")" == "$src" ]]; then
@@ -62,12 +63,7 @@ link() {
     return
   fi
   mkdir -p "$(dirname "$dest")"
-  if [[ -e "$dest" || -L "$dest" ]]; then
-    local backup
-    backup="$dest.backup-$(date +%Y%m%d-%H%M%S)"
-    mv "$dest" "$backup"
-    echo "Backed up: $backup"
-  fi
+  rm -rf "$dest"
   ln -s "$src" "$dest"
   echo "Linked: $dest"
 }
@@ -113,16 +109,14 @@ install_zsh() {
     printf '\n%s\n' "$zsh_line" >> "$zshrc"
     echo "Added to the end of ~/.zshrc"
   else
-    local backup old line="$zsh_line"
+    local old line="$zsh_line"
     # Leave the prompt alone only if they have their own.
     if zsh_conflicts | grep -E 'PROMPT=|PS1=|ZSH_THEME=|powerlevel10k|oh-my-posh|prompt +pure' >/dev/null; then
       line="$zsh_line_mine"
     fi
-    backup="$zshrc.backup-$(date +%Y%m%d-%H%M%S)"
-    cp -p "$zshrc" "$backup"
     old="$(cat "$zshrc")"
     printf '%s\n\n%s\n' "$line" "$old" > "$zshrc"
-    echo "Added to the start of ~/.zshrc, so your settings win. Backed up: $backup"
+    echo "Added to the start of ~/.zshrc, so your settings win"
   fi
 }
 
@@ -180,6 +174,10 @@ fi
 zsh_choice="$choice"
 echo "Checked."
 
+step "Saving your current configs"
+"$repo/scripts/configs.sh" save "before setup"
+echo "To undo setup's config changes: $repo/scripts/configs.sh list, then restore ID"
+
 step "Homebrew"
 if ! command -v brew >/dev/null; then
   for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
@@ -200,7 +198,7 @@ step "Rex"
 install_rex
 [[ "$rex_choice" == mine ]] || link "$repo/config/rex" "$HOME/.config/rex"
 if [[ "$rex_app_choice" == repo && "$rex_status" != same ]]; then
-  "$repo/scripts/rex-settings.sh" apply
+  "$repo/scripts/rex-settings.sh" apply-unsaved
 fi
 
 step "rexdiff"

@@ -3,6 +3,8 @@
 # macOS blocks the network, and blocks writes outside the temporary folders.
 #   sandbox.sh clean     [setup.sh options]   an empty home folder
 #   sandbox.sh existing  [setup.sh options]   one with conflicting settings
+#   sandbox.sh restore                        existing, replaced by setup, then
+#                                             restored and compared
 #
 # Homebrew, rexdiff and the Rex download are fakes that only print what they
 # would do, so this tests the settings, not the installs. It uses the tools
@@ -11,8 +13,8 @@ set -euo pipefail
 
 repo="$(cd "$(dirname "$0")/.." && pwd)"
 kind="${1:-}"
-[[ "$kind" == clean || "$kind" == existing ]] ||
-  { echo "Usage: $0 clean|existing [setup.sh options]" >&2; exit 2; }
+[[ "$kind" == clean || "$kind" == existing || "$kind" == restore ]] ||
+  { echo "Usage: $0 clean|existing|restore [setup.sh options]" >&2; exit 2; }
 shift
 
 # The real path, because the write rule below doesn't follow symlinks.
@@ -38,7 +40,7 @@ exit 1
 STUB
 chmod +x "$box/bin/"*
 
-if [[ "$kind" == existing ]]; then
+if [[ "$kind" != clean ]]; then
   mkdir -p "$home/.config/nvim" "$home/.config/rex" "$home/.claude"
   echo 'vim.o.number = false -- mine' > "$home/.config/nvim/init.lua"
   echo '-- my rex config' > "$home/.config/rex/init.lua"
@@ -56,11 +58,28 @@ fi
 rules="(version 1)(allow default)(deny network*)(deny file-write*)
 (allow file-write* (subpath \"$box\") (subpath \"/dev\")
   (subpath \"/private/tmp\") (subpath \"/private/var/tmp\") (subpath \"/private/var/folders\"))"
+run() {
+  env -i HOME="$home" USER="$USER" TERM="${TERM:-dumb}" TMPDIR="$box/tmp" \
+    PATH="$box/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
+    REX_PREFS_DOMAIN="$domain" \
+    sandbox-exec -p "$rules" /bin/bash "$box/dev-setup/$1" "${@:2}"
+}
+
 status=0
-env -i HOME="$home" USER="$USER" TERM="${TERM:-dumb}" TMPDIR="$box/tmp" \
-  PATH="$box/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin" \
-  REX_PREFS_DOMAIN="$domain" \
-  sandbox-exec -p "$rules" /bin/bash "$box/dev-setup/setup.sh" "$@" || status=$?
+if [[ "$kind" == restore ]]; then
+  cp -Rp "$home" "$box/before"
+  defaults export "$domain" "$box/before.plist"
+  run setup.sh --conflicts=repo
+  printf '\n==> Restoring\n'
+  id="$(ls "$home/.local/share/dev-setup/backups")"
+  run scripts/configs.sh restore "$id"
+  defaults export "$domain" "$box/after.plist"
+  if diff -r -x .local "$box/before" "$home" && cmp "$box/before.plist" "$box/after.plist"
+  then echo "PASS: everything is back as it was"
+  else echo "FAIL: the differences are above"; status=1; fi
+else
+  run setup.sh "$@" || status=$?
+fi
 
 printf '\n==> Sandbox result (exit %s)\n' "$status"
 echo "Home folder: $home"
