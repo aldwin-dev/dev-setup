@@ -1,0 +1,56 @@
+# Install log
+
+Goal: one script that takes a fresh Mac to a working development setup.
+This file tracks what that script needs to cover.
+
+Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
+
+## Installed
+
+| What | How it was installed | Notes |
+|---|---|---|
+| Xcode Command Line Tools | Not recorded | Provides `git`; script can use `xcode-select --install` |
+| Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash` | Installs to `~/.local/bin` |
+| Rex 1.0.2 | Not recorded | **Terminal of choice.** In `/Applications` |
+| Claude desktop app | Not recorded | In `/Applications` |
+| Firefox | Not recorded | In `/Applications` |
+
+## Configured
+
+- SSH key: `ssh-keygen` (ed25519), with the public key added to GitHub.
+  Generate a new key on each machine; never commit one.
+- Dotfiles: `git clone git@github.com:aldwin-dev/dotfiles.git` into `~/src/dotfiles`
+- `~/.zshrc`: `ll` alias, and `~/.local/bin` on `PATH`
+
+## In setup.sh (written, not yet run on a real machine)
+
+- Homebrew, then everything in `Brewfile`: neovim, starship, zsh-autosuggestions,
+  zsh-syntax-highlighting, eza, bat, git-delta, fzf, JetBrainsMono Nerd Font
+- Rex, from its official DMG (there is no Homebrew cask)
+- Tracked configs, linked into `~/.config`:
+  - Rex: `config/rex/init.lua` (no custom settings yet)
+  - Neovim: `config/nvim/` (plugin-free starter)
+  - Starship: `config/starship/starship.toml`
+- Zsh: `~/.zshrc` sources `config/zsh/dev-setup.zsh`
+
+Rex theme, font and appearance are app settings, stored in
+`config/rex/app-settings.plist`. After changing them in Rex, run
+`scripts/rex-settings.sh save`. Setup restores them only when Rex has no theme
+settings yet; use `scripts/rex-settings.sh apply` to force it.
+
+## Not in setup.sh yet
+
+- Claude Code, Claude desktop app, Firefox
+- SSH key and `~/.gitconfig`
+
+## Ruled out (leave out of the script)
+
+- kitty: using Rex instead (decided 2026-12-27). Still on the reference machine:
+  `/Applications/kitty.app` 0.51.1, installed with
+  `curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin`, and a
+  broken `~/.config/kitty` symlink to `~/src/dotfiles/kitty`.
+
+## Known issues
+
+- `~/src/dotfiles` is missing on the reference machine, and the GitHub repo holds
+  only a README. Configs are tracked in this repo instead.

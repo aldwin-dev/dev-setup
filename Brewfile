@@ -1,0 +1,10 @@
+# Installed by setup.sh through `brew bundle`.
+brew "neovim"
+brew "starship"
+brew "zsh-autosuggestions"
+brew "zsh-syntax-highlighting"
+brew "eza"
+brew "bat"
+brew "git-delta"
+brew "fzf"
+cask "font-jetbrains-mono-nerd-font"
