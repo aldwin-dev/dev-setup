@@ -14,6 +14,7 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 | Neovim 0.13.0 | Homebrew (`neovim`) | Config not linked yet |
 | fd, ripgrep | Homebrew (`fd`, `ripgrep`) | Not in `Brewfile` yet |
 | Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash` | Installs to `~/.local/bin` |
+| Claude Code skill `asd-ste100` 0.4.1 | `git clone https://github.com/danyuchn/asd-ste100-skill ~/.claude/skills/asd-ste100` | Commit `d0840dc`; available in every project |
 | Rex 1.0.2 | Not recorded | **Terminal of choice.** In `/Applications` |
 | Claude desktop app | Not recorded | In `/Applications` |
 | Firefox | Not recorded | In `/Applications` |
@@ -43,7 +44,7 @@ settings yet; use `scripts/rex-settings.sh apply` to force it.
 
 ## Not in setup.sh yet
 
-- Claude Code, Claude desktop app, Firefox
+- Claude Code and its `asd-ste100` skill, Claude desktop app, Firefox
 - SSH key and `~/.gitconfig`
 
 ## Ruled out (leave out of the script)
