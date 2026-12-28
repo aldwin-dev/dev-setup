@@ -8,6 +8,7 @@ fi
 autoload -Uz compinit && compinit
 
 (( $+commands[nvim] )) && export EDITOR=nvim
+(( $+commands[nvim] )) && alias vim=nvim
 (( $+commands[eza] )) && alias ls='eza --group-directories-first'
 (( $+commands[bat] )) && export BAT_THEME=ansi
 (( $+commands[delta] )) && export GIT_PAGER=delta
