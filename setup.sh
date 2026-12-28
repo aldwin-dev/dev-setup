@@ -64,6 +64,12 @@ install_rex
 link "$repo/config/rex" "$HOME/.config/rex"
 "$repo/scripts/rex-settings.sh" apply-if-new
 
+step "rexdiff"
+brew tap rednafi/rexdiff https://github.com/rednafi/rexdiff
+brew trust --cask rednafi/rexdiff/rexdiff
+brew install --cask rednafi/rexdiff/rexdiff
+rexdiff install
+
 step "Neovim"
 link "$repo/config/nvim" "$HOME/.config/nvim"
 

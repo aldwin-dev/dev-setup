@@ -18,6 +18,7 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 | Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash` | Installs to `~/.local/bin` |
 | Claude Code skill `asd-ste100` 0.4.1 | `git clone https://github.com/danyuchn/asd-ste100-skill ~/.claude/skills/asd-ste100` | Commit `d0840dc`; available in every project |
 | Rex 1.0.2 | Not recorded | **Terminal of choice.** In `/Applications` |
+| rexdiff 0.8.0 | `brew tap rednafi/rexdiff https://github.com/rednafi/rexdiff`, `brew trust --cask rednafi/rexdiff/rexdiff`, `brew install --cask rednafi/rexdiff/rexdiff`, `rexdiff install` | Diff review pane for Rex; Shift+Cmd+R toggles it |
 | Claude desktop app | Not recorded | In `/Applications` |
 | Firefox | Not recorded | In `/Applications` |
 
@@ -34,6 +35,8 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
   zsh-syntax-highlighting, eza, bat, git-delta, fzf, fd, ripgrep, basedpyright,
   ruff, JetBrainsMono Nerd Font
 - Rex, from its official DMG (there is no Homebrew cask)
+- rexdiff, from its own Homebrew tap. Settings: `config/rex/rexdiff.lua`. `rexdiff install`
+  generates `config/rex/rexdiff_toggle.lua`, which is not tracked
 - Tracked configs, linked into `~/.config`:
   - Rex: `config/rex/init.lua` (no custom settings yet)
   - Neovim: `config/nvim/` (no plugins, Python support, Catppuccin Mocha)
