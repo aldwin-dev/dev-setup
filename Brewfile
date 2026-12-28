@@ -9,6 +9,7 @@ brew "git-delta"
 brew "fzf"
 brew "fd"
 brew "ripgrep"
+brew "gh"
 # Python support in Neovim
 brew "basedpyright"
 brew "ruff"

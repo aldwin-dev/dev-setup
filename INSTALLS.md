@@ -15,6 +15,7 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 | fd, ripgrep | Homebrew (`fd`, `ripgrep`) | |
 | Starship, eza, bat, delta, fzf, zsh plugins, JetBrainsMono Nerd Font | `Brewfile` | |
 | basedpyright, ruff | `brew install basedpyright ruff` | Python support in Neovim |
+| GitHub CLI (`gh`) 2.108.0 | `brew install gh` | Creates GitHub repos from the terminal; run `gh auth login` once on each machine |
 | Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash` | Installs to `~/.local/bin` |
 | Claude Code skill `asd-ste100` 0.4.1 | `git clone https://github.com/danyuchn/asd-ste100-skill ~/.claude/skills/asd-ste100` | Commit `d0840dc`; available in every project |
 | Rex 1.0.2 | Not recorded | **Terminal of choice.** In `/Applications` |
@@ -32,13 +33,13 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 ## In setup.sh (installed and linked on the reference machine)
 
 - Homebrew, then everything in `Brewfile`: neovim, starship, zsh-autosuggestions,
-  zsh-syntax-highlighting, eza, bat, git-delta, fzf, fd, ripgrep, basedpyright,
-  ruff, JetBrainsMono Nerd Font
+  zsh-syntax-highlighting, eza, bat, git-delta, fzf, fd, ripgrep, gh,
+  basedpyright, ruff, JetBrainsMono Nerd Font
 - Rex, from its official DMG (there is no Homebrew cask)
 - rexdiff, from its own Homebrew tap. Settings: `config/rex/rexdiff.lua`. `rexdiff install`
   generates `config/rex/rexdiff_toggle.lua`, which is not tracked
 - Tracked configs, linked into `~/.config`:
-  - Rex: `config/rex/init.lua` (no custom settings yet)
+  - Rex: `config/rex/init.lua` (Ctrl+F, then an arrow key, switches panes; Ctrl+F, then C, creates a session; Ctrl+F, then % or ", splits the pane; Ctrl+F, then R, renames the pane)
   - Neovim: `config/nvim/` (no plugins, Python support, Catppuccin Mocha)
   - Starship: `config/starship/starship.toml`, the `jetpack` preset (chosen 2026-12-27),
     from `starship preset jetpack`
