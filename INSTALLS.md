@@ -46,8 +46,7 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
   - Rex: `config/rex/init.lua` (Ctrl+F, then an arrow key, switches panes; Ctrl+F, then C, creates a session; Ctrl+F, then % or ", splits the pane; Ctrl+F, then Shift+Left or Shift+Up, splits to the left or above; Ctrl+F, then |, adds a full-height pane to the right of the column; Ctrl+F, then R, renames the pane; Ctrl+F, then $, renames the session; Ctrl+F, then S, opens a pop-up session picker; Ctrl+F, then [, enters copy mode; Ctrl+F, then Z, enters resize mode; Ctrl+F, then =, evens out the splits; Cmd+P opens Go to Anything; the default Shift+Cmd+arrow splits are off)
   - Neovim: `config/nvim/` (Python support, Catppuccin Mocha, Telescope, Neo-tree;
     one file per plugin in `plugin/`)
-  - Starship: `config/starship/starship.toml`, the `jetpack` preset (chosen 2026-12-27),
-    from `starship preset jetpack`
+  - Starship: `config/starship/starship.toml`, a two-line minimal prompt
 - Claude Code settings: `config/claude/settings.json`, merged into
   `~/.claude/settings.json` (not linked, because Claude Code and Rex also write to
   that file). Turns off the Claude attribution lines in commits and pull requests
@@ -74,6 +73,8 @@ settings yet; use `scripts/rex-settings.sh apply` to force it.
   `/Applications/kitty.app` 0.51.1, installed with
   `curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin`, and a
   broken `~/.config/kitty` symlink to `~/src/dotfiles/kitty`.
+- Starship `jetpack` preset: tried 2026-12-27, dropped 2026-12-28. Disliked, and slower
+  (about 38 ms per prompt, against 24 ms for the minimal prompt).
 
 ## Known issues
 
