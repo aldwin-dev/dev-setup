@@ -194,6 +194,14 @@ fi
 step "Packages"
 brew bundle --file="$repo/Brewfile"
 
+step "Secret check for commits to this repo"
+if [[ -e "$repo/.git" ]]; then
+  git -C "$repo" config core.hooksPath .githooks
+  echo "On: .githooks/pre-commit"
+else
+  echo "Skipped: not a Git checkout"
+fi
+
 step "Rex"
 install_rex
 [[ "$rex_choice" == mine ]] || link "$repo/config/rex" "$HOME/.config/rex"

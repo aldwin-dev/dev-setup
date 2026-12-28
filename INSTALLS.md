@@ -13,6 +13,7 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 | Homebrew | Not recorded | In `/opt/homebrew` |
 | Neovim 0.13.0 | Homebrew (`neovim`) | |
 | fd, ripgrep | Homebrew (`fd`, `ripgrep`) | |
+| gitleaks 8.30.1 | `brew install gitleaks` | Checks commits to this repo for secrets |
 | Starship, eza, bat, delta, fzf, zsh plugins, JetBrainsMono Nerd Font | `Brewfile` | |
 | basedpyright, ruff | `brew install basedpyright ruff` | Python support in Neovim |
 | GitHub CLI (`gh`) 2.108.0 | `brew install gh` | Creates GitHub repos from the terminal. Reference machine only; not in `setup.sh` |
@@ -33,8 +34,10 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 ## In setup.sh (installed and linked on the reference machine)
 
 - Homebrew, then everything in `Brewfile`: neovim, starship, zsh-autosuggestions,
-  zsh-syntax-highlighting, eza, bat, git-delta, fzf, fd, ripgrep, basedpyright,
-  ruff, JetBrainsMono Nerd Font
+  zsh-syntax-highlighting, eza, bat, git-delta, fzf, fd, ripgrep, gitleaks,
+  basedpyright, ruff, JetBrainsMono Nerd Font
+- Secret check: `core.hooksPath` is set to `.githooks`, so gitleaks checks every
+  commit to this repo
 - Rex, from its official DMG (there is no Homebrew cask)
 - rexdiff, from its own Homebrew tap. Settings: `config/rex/rexdiff.lua`. `rexdiff install`
   generates `config/rex/rexdiff_toggle.lua`, which is not tracked

@@ -1,0 +1,13 @@
+#!/bin/bash
+# Block commits that contain keys, tokens or passwords. setup.sh turns this on.
+# False alarm? End the line with "gitleaks:allow", or commit with --no-verify.
+PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+if ! command -v gitleaks >/dev/null; then
+  echo "Commit blocked: gitleaks isn't installed, so it can't check for secrets." >&2
+  echo "Install it with: brew install gitleaks" >&2
+  exit 1
+fi
+if ! gitleaks git --staged --redact --no-banner --verbose --log-level=warn .; then
+  echo "Commit blocked: gitleaks found a possible secret, or could not run (see above)." >&2
+  exit 1
+fi
