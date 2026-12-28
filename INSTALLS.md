@@ -44,7 +44,7 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
   the reference machine
 - Tracked configs, linked into `~/.config`:
   - Rex: `config/rex/init.lua` (Ctrl+F, then an arrow key, switches panes; Ctrl+F, then C, creates a session; Ctrl+F, then % or ", splits the pane; Ctrl+F, then R, renames the pane; Ctrl+F, then [, enters copy mode; Ctrl+F, then Z, enters resize mode; Ctrl+F, then =, evens out the splits; the default Shift+Cmd+arrow splits are off)
-  - Neovim: `config/nvim/` (Python support, Catppuccin Mocha, Telescope;
+  - Neovim: `config/nvim/` (Python support, Catppuccin Mocha, Telescope, Neo-tree;
     one file per plugin in `plugin/`)
   - Starship: `config/starship/starship.toml`, the `jetpack` preset (chosen 2026-12-27),
     from `starship preset jetpack`
