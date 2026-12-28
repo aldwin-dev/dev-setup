@@ -13,7 +13,12 @@ autoload -Uz compinit && compinit
 (( $+commands[bat] )) && export BAT_THEME=ansi
 (( $+commands[delta] )) && export GIT_PAGER=delta
 (( $+commands[fzf] )) && source <(fzf --zsh)
-(( $+commands[starship] )) && eval "$(starship init zsh)"
+# setup.sh sets DEV_SETUP_NO_PROMPT when you chose to keep your own prompt.
+if (( $+commands[starship] )) && [[ -z $DEV_SETUP_NO_PROMPT ]]; then
+  # Powerlevel10k would otherwise redraw its own prompt over this one.
+  (( $+functions[powerlevel10k_plugin_unload] )) && powerlevel10k_plugin_unload
+  eval "$(starship init zsh)"
+fi
 
 # r COMMAND: sync the current project, then run COMMAND in the same folder on the
 # remote machine. The remote copy must have the same path under its home folder.
@@ -22,6 +27,7 @@ autoload -Uz compinit && compinit
 # Uses the SSH host "redhat"; set R_HOST to change it.
 # This replaces zsh's built-in r, which repeats the last command (use !! or fc -e -).
 if (( $+commands[mutagen] )); then
+  unalias r 2>/dev/null
   function r {
     (( $# )) || { print -u2 "usage: r COMMAND [ARG...]"; return 2 }
     local root name dir=${PWD:A} home=${HOME:A} cmd

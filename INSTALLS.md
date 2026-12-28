@@ -58,8 +58,22 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 
 Rex theme, font and appearance are app settings, stored in
 `config/rex/app-settings.plist`. After changing them in Rex, run
-`scripts/rex-settings.sh save`. Setup restores them only when Rex has no theme
-settings yet; use `scripts/rex-settings.sh apply` to force it.
+`scripts/rex-settings.sh save`. Setup asks before it replaces different ones.
+
+## Machines that already have settings
+
+`setup.sh` first looks for settings that conflict with this repo's: Rex config, Rex
+theme and font, Neovim, Starship, Claude Code and `~/.zshrc`. For each one it asks
+whether to keep yours, use dev-setup's, or show the difference. Nothing changes until
+every question is answered. Replaced files are backed up beside the original, except
+Claude Code values, which are merged in place.
+
+- `setup.sh --conflicts=repo` or `--conflicts=mine` answers all of them at once.
+  Without a terminal to ask in, it keeps yours.
+- Keeping your `~/.zshrc` lines loads dev-setup's Zsh file first, so that yours win.
+- `scripts/sandbox.sh clean` and `scripts/sandbox.sh existing` try setup in a throwaway
+  home folder. Homebrew, rexdiff and downloads are faked there, so a real install on a
+  fresh Mac is still untested.
 
 ## Not in setup.sh yet
 
