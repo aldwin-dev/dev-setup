@@ -18,6 +18,7 @@
 -- Leader is Space. Set this before any <leader> mapping.
 vim.g.mapleader = " "
 vim.keymap.set({ "n", "x" }, "<Space>", "<Nop>") -- don't move the cursor
+vim.keymap.set("n", "<leader>n", "<cmd>enew<cr>", { desc = "New buffer" })
 
 local o = vim.opt
 
