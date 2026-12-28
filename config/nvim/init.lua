@@ -1,5 +1,9 @@
 -- Plugin-free Neovim config (needs 0.12 or newer).
--- Only built-in key mappings are used. See `:help lsp-defaults`.
+-- Language server keys are Neovim's defaults. See `:help lsp-defaults`.
+
+-- Leader is Space. Set this before any <leader> mapping.
+vim.g.mapleader = " "
+vim.keymap.set({ "n", "x" }, "<Space>", "<Nop>") -- don't move the cursor
 
 local o = vim.opt
 
