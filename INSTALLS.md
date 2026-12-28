@@ -34,7 +34,8 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 - Tracked configs, linked into `~/.config`:
   - Rex: `config/rex/init.lua` (no custom settings yet)
   - Neovim: `config/nvim/` (plugin-free starter)
-  - Starship: `config/starship/starship.toml`
+  - Starship: `config/starship/starship.toml`, the `jetpack` preset (chosen 2026-12-27),
+    from `starship preset jetpack`
 - Zsh: `~/.zshrc` sources `config/zsh/dev-setup.zsh`
 
 Rex theme, font and appearance are app settings, stored in
