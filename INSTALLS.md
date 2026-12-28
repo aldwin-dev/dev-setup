@@ -10,6 +10,9 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 | What | How it was installed | Notes |
 |---|---|---|
 | Xcode Command Line Tools | Not recorded | Provides `git`; script can use `xcode-select --install` |
+| Homebrew | Not recorded | In `/opt/homebrew`; not on `PATH` until `setup.sh` adds the zsh config |
+| Neovim 0.13.0 | Homebrew (`neovim`) | Config not linked yet |
+| fd, ripgrep | Homebrew (`fd`, `ripgrep`) | Not in `Brewfile` yet |
 | Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash` | Installs to `~/.local/bin` |
 | Rex 1.0.2 | Not recorded | **Terminal of choice.** In `/Applications` |
 | Claude desktop app | Not recorded | In `/Applications` |
