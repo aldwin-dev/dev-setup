@@ -48,6 +48,9 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
     one file per plugin in `plugin/`)
   - Starship: `config/starship/starship.toml`, the `jetpack` preset (chosen 2026-12-27),
     from `starship preset jetpack`
+- Claude Code settings: `config/claude/settings.json`, merged into
+  `~/.claude/settings.json` (not linked, because Claude Code and Rex also write to
+  that file). Turns off the Claude attribution lines in commits and pull requests
 - Zsh: `~/.zshrc` sources `config/zsh/dev-setup.zsh`
   - `r COMMAND` syncs the current project, then runs the command in the same folder
     on the remote. It replaces zsh's built-in `r`. It needs a `redhat` entry in

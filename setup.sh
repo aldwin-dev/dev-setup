@@ -25,6 +25,17 @@ link() {
   echo "Linked: $dest"
 }
 
+# Merge the tracked Claude Code settings into the user's file. Not a symlink,
+# because Claude Code and Rex also write to that file.
+merge_claude_settings() {
+  local dest="$HOME/.claude/settings.json" merged
+  mkdir -p "$HOME/.claude"
+  [[ -s "$dest" ]] || echo '{}' > "$dest"
+  merged="$(jq -s '.[0] * .[1]' "$dest" "$repo/config/claude/settings.json")"
+  printf '%s\n' "$merged" > "$dest"
+  echo "Updated: $dest"
+}
+
 install_rex() {
   if [[ -d /Applications/Rex.app ]]; then
     echo "Rex is already installed"
@@ -80,6 +91,9 @@ link "$repo/config/nvim" "$HOME/.config/nvim"
 
 step "Starship"
 link "$repo/config/starship/starship.toml" "$HOME/.config/starship.toml"
+
+step "Claude Code settings"
+merge_claude_settings
 
 step "Zsh"
 line="source \"$repo/config/zsh/dev-setup.zsh\""
