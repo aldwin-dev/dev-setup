@@ -1,21 +1,78 @@
--- Starter config with no plugins. Replace or extend freely.
-vim.g.mapleader = " "
+-- Plugin-free Neovim config (needs 0.12 or newer).
+-- Only built-in key mappings are used. See `:help lsp-defaults`.
 
 local o = vim.opt
+
+-- Look
+o.termguicolors = true
+o.background = "dark" -- Catppuccin Mocha; "light" gives Latte
+vim.cmd.colorscheme("catppuccin")
 o.number = true
 o.relativenumber = true
 o.signcolumn = "yes"
 o.cursorline = true
 o.scrolloff = 8
+o.winborder = "rounded"
+
+-- Editing (filetype plugins override these; Python uses 4 spaces)
 o.expandtab = true
 o.shiftwidth = 2
 o.tabstop = 2
-o.ignorecase = true
-o.smartcase = true
+o.undofile = true
 o.splitright = true
 o.splitbelow = true
-o.undofile = true
-o.termguicolors = true
-o.clipboard = "unnamedplus"
 
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<cr>")
+-- Search
+o.ignorecase = true
+o.smartcase = true
+o.inccommand = "split"
+
+-- Over SSH, leave this unset so "+y uses the terminal's clipboard support.
+if not vim.env.SSH_TTY then
+  o.clipboard = "unnamedplus"
+end
+
+-- `:find name` fuzzy-matches project files.
+if vim.fn.executable("fd") == 1 then
+  function _G.FindFiles(arg)
+    local files = vim.fn.systemlist({ "fd", "--type", "f", "--hidden", "--exclude", ".git" })
+    return arg == "" and files or vim.fn.matchfuzzy(files, arg)
+  end
+  o.findfunc = "v:lua.FindFiles"
+else
+  o.path = { ".", "**" }
+end
+
+if vim.fn.executable("rg") == 1 then
+  -- Skips ignored files, unlike Neovim's default.
+  o.grepprg = "rg --vimgrep --smart-case --hidden --glob '!.git'"
+end
+
+-- Language servers: settings are in lsp/<name>.lua
+o.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
+vim.diagnostic.config({ virtual_text = true, severity_sort = true })
+
+for _, name in ipairs({ "basedpyright", "ruff" }) do
+  if vim.fn.executable(vim.lsp.config[name].cmd[1]) == 1 then
+    vim.lsp.enable(name)
+  end
+end
+
+local group = vim.api.nvim_create_augroup("dev-setup", {})
+
+vim.api.nvim_create_autocmd("LspAttach", {
+  group = group,
+  callback = function(ev)
+    local client = assert(vim.lsp.get_client_by_id(ev.data.client_id))
+    if client:supports_method("textDocument/completion") then
+      vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
+    end
+  end,
+})
+
+vim.api.nvim_create_autocmd("TextYankPost", {
+  group = group,
+  callback = function()
+    vim.hl.on_yank()
+  end,
+})

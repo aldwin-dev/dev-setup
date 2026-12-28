@@ -4,13 +4,14 @@ What's left to do. `INSTALLS.md` records what is installed and how.
 
 ## macOS setup
 
-- [ ] Run `setup.sh` on this Mac (so far only tested with Homebrew stubbed out)
+- [x] Run `setup.sh` on this Mac
 - [ ] Pick JetBrainsMono Nerd Font in Rex, then run `scripts/rex-settings.sh save`
-- [ ] Add to `Brewfile`: `fd`, `ripgrep`, Firefox, Claude desktop app
+- [x] Add to `Brewfile`: `fd`, `ripgrep`
+- [ ] Add to `Brewfile`: Firefox, Claude desktop app
 - [ ] Add to `setup.sh`: Claude Code and the `asd-ste100` skill
 - [ ] Set the Git name and email in `~/.gitconfig`, and decide how to track that file
 - [ ] Decide how the script should handle SSH keys (new key per machine, never committed)
-- [ ] Replace the starter Neovim config with a real one
+- [x] Replace the starter Neovim config with a real one
 - [ ] Decide whether to remove kitty and its broken `~/.config/kitty` link
 
 ## Linux remote machine
@@ -36,6 +37,7 @@ Known so far:
 - [ ] Write a playbook that installs zsh, Neovim, Starship, the zsh plugins and
       the command-line tools
 - [x] Check package versions for RHEL 9
+- [ ] Install basedpyright and ruff there for Neovim's Python support
 - [ ] Link the shared configs: `config/nvim`, `config/starship`, `config/zsh`
 - [ ] Make `config/zsh/dev-setup.zsh` work on Linux (it only looks for plugins
       under the Homebrew folder)

@@ -10,9 +10,11 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 | What | How it was installed | Notes |
 |---|---|---|
 | Xcode Command Line Tools | Not recorded | Provides `git`; script can use `xcode-select --install` |
-| Homebrew | Not recorded | In `/opt/homebrew`; not on `PATH` until `setup.sh` adds the zsh config |
-| Neovim 0.13.0 | Homebrew (`neovim`) | Config not linked yet |
-| fd, ripgrep | Homebrew (`fd`, `ripgrep`) | Not in `Brewfile` yet |
+| Homebrew | Not recorded | In `/opt/homebrew` |
+| Neovim 0.13.0 | Homebrew (`neovim`) | |
+| fd, ripgrep | Homebrew (`fd`, `ripgrep`) | |
+| Starship, eza, bat, delta, fzf, zsh plugins, JetBrainsMono Nerd Font | `Brewfile` | |
+| basedpyright, ruff | `brew install basedpyright ruff` | Python support in Neovim |
 | Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash` | Installs to `~/.local/bin` |
 | Claude Code skill `asd-ste100` 0.4.1 | `git clone https://github.com/danyuchn/asd-ste100-skill ~/.claude/skills/asd-ste100` | Commit `d0840dc`; available in every project |
 | Rex 1.0.2 | Not recorded | **Terminal of choice.** In `/Applications` |
@@ -26,14 +28,15 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 - Dotfiles: `git clone git@github.com:aldwin-dev/dotfiles.git` into `~/src/dotfiles`
 - `~/.zshrc`: `ll` alias, and `~/.local/bin` on `PATH`
 
-## In setup.sh (written, not yet run on a real machine)
+## In setup.sh (installed and linked on the reference machine)
 
 - Homebrew, then everything in `Brewfile`: neovim, starship, zsh-autosuggestions,
-  zsh-syntax-highlighting, eza, bat, git-delta, fzf, JetBrainsMono Nerd Font
+  zsh-syntax-highlighting, eza, bat, git-delta, fzf, fd, ripgrep, basedpyright,
+  ruff, JetBrainsMono Nerd Font
 - Rex, from its official DMG (there is no Homebrew cask)
 - Tracked configs, linked into `~/.config`:
   - Rex: `config/rex/init.lua` (no custom settings yet)
-  - Neovim: `config/nvim/` (plugin-free starter)
+  - Neovim: `config/nvim/` (no plugins, Python support, Catppuccin Mocha)
   - Starship: `config/starship/starship.toml`, the `jetpack` preset (chosen 2026-12-27),
     from `starship preset jetpack`
 - Zsh: `~/.zshrc` sources `config/zsh/dev-setup.zsh`
