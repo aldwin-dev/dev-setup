@@ -19,6 +19,8 @@
 vim.g.mapleader = " "
 vim.keymap.set({ "n", "x" }, "<Space>", "<Nop>") -- don't move the cursor
 vim.keymap.set("n", "<leader>n", "<cmd>enew<cr>", { desc = "New buffer" })
+vim.keymap.set("n", "<leader>q", "<cmd>q!<cr>", { desc = "Quit without saving" })
+vim.keymap.set("n", "<leader>wq", "<cmd>wq<cr>", { desc = "Save and quit" })
 
 local o = vim.opt
 
