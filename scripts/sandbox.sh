@@ -19,7 +19,9 @@ shift
 box="$(cd "$(mktemp -d)" && pwd -P)"
 home="$box/home"
 domain="dev-setup.sandbox.$$"
-trap 'defaults delete "$domain" >/dev/null 2>&1 || true' EXIT
+# Deleting the settings leaves an empty file, so remove that too.
+trap 'defaults delete "$domain" >/dev/null 2>&1 || true
+  rm -f "$HOME/Library/Preferences/$domain.plist"' EXIT
 mkdir -p "$home" "$box/bin" "$box/tmp"
 
 # A copy, because setup links to the repo and tools may write through the links.
