@@ -19,4 +19,4 @@ require("neo-tree").setup({
   },
 })
 
-vim.keymap.set("n", "<leader>e", "<cmd>Neotree toggle<cr>", { desc = "File explorer" })
+vim.keymap.set("n", "<leader><Bslash>", "<cmd>Neotree toggle<cr>", { desc = "File explorer" })
