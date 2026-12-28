@@ -15,7 +15,7 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 | fd, ripgrep | Homebrew (`fd`, `ripgrep`) | |
 | Starship, eza, bat, delta, fzf, zsh plugins, JetBrainsMono Nerd Font | `Brewfile` | |
 | basedpyright, ruff | `brew install basedpyright ruff` | Python support in Neovim |
-| GitHub CLI (`gh`) 2.108.0 | `brew install gh` | Creates GitHub repos from the terminal; run `gh auth login` once on each machine |
+| GitHub CLI (`gh`) 2.108.0 | `brew install gh` | Creates GitHub repos from the terminal. Reference machine only; not in `setup.sh` |
 | Claude Code | `curl -fsSL https://claude.ai/install.sh \| bash` | Installs to `~/.local/bin` |
 | Claude Code skill `asd-ste100` 0.4.1 | `git clone https://github.com/danyuchn/asd-ste100-skill ~/.claude/skills/asd-ste100` | Commit `d0840dc`; available in every project |
 | Rex 1.0.2 | Not recorded | **Terminal of choice.** In `/Applications` |
@@ -33,8 +33,8 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 ## In setup.sh (installed and linked on the reference machine)
 
 - Homebrew, then everything in `Brewfile`: neovim, starship, zsh-autosuggestions,
-  zsh-syntax-highlighting, eza, bat, git-delta, fzf, fd, ripgrep, gh,
-  basedpyright, ruff, JetBrainsMono Nerd Font
+  zsh-syntax-highlighting, eza, bat, git-delta, fzf, fd, ripgrep, basedpyright,
+  ruff, JetBrainsMono Nerd Font
 - Rex, from its official DMG (there is no Homebrew cask)
 - rexdiff, from its own Homebrew tap. Settings: `config/rex/rexdiff.lua`. `rexdiff install`
   generates `config/rex/rexdiff_toggle.lua`, which is not tracked
@@ -57,6 +57,7 @@ settings yet; use `scripts/rex-settings.sh apply` to force it.
 
 ## Ruled out (leave out of the script)
 
+- GitHub CLI (`gh`): used only on the reference machine (decided 2026-12-27).
 - kitty: using Rex instead (decided 2026-12-27). Still on the reference machine:
   `/Applications/kitty.app` 0.51.1, installed with
   `curl -L https://sw.kovidgoyal.net/kitty/installer.sh | sh /dev/stdin`, and a
