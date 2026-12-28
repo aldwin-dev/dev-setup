@@ -17,14 +17,25 @@ What's left to do. `INSTALLS.md` records what is installed and how.
 
 Goal: the same shell, Neovim and Starship setup on the remote machine.
 Likely approach: Ansible, run from the Mac over SSH.
+Status: playbook on hold (2026-12-27).
 
-- [ ] Note the distro and version, CPU type, and whether the user has `sudo`
-      (keep hostnames and IP addresses out of this repo)
+Known so far:
+
+- Red Hat Enterprise Linux 9, reached over SSH, with `sudo` access
+- EPEL 9 has bat, fd-find, fzf, git-delta, ripgrep and both zsh plugins
+- EPEL's Neovim is too old (0.8.0), and it has no Starship or eza. Use the
+  official GitHub releases for those three. The Linux builds of Neovim 0.13.0,
+  Starship 1.28.1 and eza 0.23.5 should run on RHEL 9 (checked their glibc needs,
+  not run there).
+
+- [x] Note the distro and version, and whether the user has `sudo`
+- [ ] Note the CPU type (`uname -m`)
+- [ ] Keep hostnames and IP addresses out of this repo
 - [ ] Decide the split: Ansible for Linux only, or for both with `setup.sh` as
       the Mac bootstrap
 - [ ] Write a playbook that installs zsh, Neovim, Starship, the zsh plugins and
       the command-line tools
-- [ ] Check package versions: distro packages can be old, especially Neovim
+- [x] Check package versions for RHEL 9
 - [ ] Link the shared configs: `config/nvim`, `config/starship`, `config/zsh`
 - [ ] Make `config/zsh/dev-setup.zsh` work on Linux (it only looks for plugins
       under the Homebrew folder)
