@@ -14,10 +14,12 @@ o.cursorline = true
 o.scrolloff = 8
 o.winborder = "rounded"
 
--- Editing (filetype plugins override these; Python uses 4 spaces)
+-- Editing: Tab inserts 4 spaces. Some filetypes override this, such as Makefiles,
+-- which need real tabs. `:retab` converts tabs already in a file.
 o.expandtab = true
-o.shiftwidth = 2
-o.tabstop = 2
+o.tabstop = 4
+o.shiftwidth = 4
+o.softtabstop = 4
 o.undofile = true
 o.splitright = true
 o.splitbelow = true
