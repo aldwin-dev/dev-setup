@@ -38,6 +38,10 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
 - Rex, from its official DMG (there is no Homebrew cask)
 - rexdiff, from its own Homebrew tap. Settings: `config/rex/rexdiff.lua`. `rexdiff install`
   generates `config/rex/rexdiff_toggle.lua`, which is not tracked
+- Mutagen, for syncing a project to the Linux remote: `brew tap mutagen-io/mutagen`,
+  `brew trust --formula mutagen-io/mutagen/mutagen`,
+  `brew install mutagen-io/mutagen/mutagen`. Added 2026-12-28; not yet installed on
+  the reference machine
 - Tracked configs, linked into `~/.config`:
   - Rex: `config/rex/init.lua` (Ctrl+F, then an arrow key, switches panes; Ctrl+F, then C, creates a session; Ctrl+F, then % or ", splits the pane; Ctrl+F, then R, renames the pane; Ctrl+F, then [, enters copy mode; Ctrl+F, then Z, enters resize mode; Ctrl+F, then =, evens out the splits; the default Shift+Cmd+arrow splits are off)
   - Neovim: `config/nvim/` (Python support, Catppuccin Mocha, Telescope;
@@ -45,6 +49,10 @@ Reference machine: Apple silicon (arm64), macOS 26.7.4. Last updated 2026-12-27.
   - Starship: `config/starship/starship.toml`, the `jetpack` preset (chosen 2026-12-27),
     from `starship preset jetpack`
 - Zsh: `~/.zshrc` sources `config/zsh/dev-setup.zsh`
+  - `r COMMAND` syncs the current project, then runs the command in the same folder
+    on the remote. It replaces zsh's built-in `r`. It needs a `redhat` entry in
+    `~/.ssh/config` (kept out of this repo) and one sync per project, for example:
+    `mutagen sync create --name=proj --ignore-vcs ~/src/proj redhat:~/src/proj`
 
 Rex theme, font and appearance are app settings, stored in
 `config/rex/app-settings.plist`. After changing them in Rex, run

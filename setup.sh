@@ -70,6 +70,11 @@ brew trust --cask rednafi/rexdiff/rexdiff
 brew install --cask rednafi/rexdiff/rexdiff
 rexdiff install
 
+step "Mutagen"
+brew tap mutagen-io/mutagen
+brew trust --formula mutagen-io/mutagen/mutagen
+brew install mutagen-io/mutagen/mutagen
+
 step "Neovim"
 link "$repo/config/nvim" "$HOME/.config/nvim"
 
