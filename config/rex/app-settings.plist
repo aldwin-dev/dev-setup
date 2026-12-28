@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>Workspace.activePaneBorderTransition</key>
+	<string>move</string>
 	<key>Workspace.activityGrouping</key>
 	<string>priority</string>
 	<key>Workspace.appIcon</key>
@@ -97,6 +99,8 @@
 	<string>blendTheme</string>
 	<key>Workspace.lightThemeID</key>
 	<string>merino-light</string>
+	<key>Workspace.showsActivePaneBorder</key>
+	<true/>
 	<key>Workspace.tabIconTintMode</key>
 	<string>off</string>
 </dict>
